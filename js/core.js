@@ -77,7 +77,7 @@ const COLORS = ['#ef4136','#1e88e5','#ffc93c','#3cb44b','#ff8a1f','#8e5bd6'];
 
 /* ---------- 저장 데이터 ---------- */
 const DEFAULT = {
-  name:'민수', blocks:0, xp:0, stickers:[], bestRound:0, bestCombo:0,
+  name:'민수', villageName:'', blocks:0, xp:0, stickers:[], bestRound:0, bestCombo:0,
   totalSolved:0, totalCorrect:0, rounds:0, sound:true, history:[],
   units:{}, retryBox:[], allOpen:false, lastUnit:'add',
   village:[], bot:{skin:'classic', hat:'none', extra:'none'}, parts:['skin:classic','hat:none','extra:none'],
@@ -153,6 +153,7 @@ const eulreul = w => w + (hasBatchim(w) ? '을' : '를');
 const callName = () => S.name + (hasBatchim(S.name) ? '아' : '야');     // 민수야 / 준혁아
 const nameSubj = () => S.name + (hasBatchim(S.name) ? '이는' : '는');   // 민수는 / 준혁이는
 const nameHo   = () => S.name + (hasBatchim(S.name) ? '이' : '');       // 민수 / 준혁이
+const villageName = () => S.villageName || `${S.name}의 마을`;              // 이름을 안 정하면 '민수의 마을'
 function esc(s){ return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 
 /* =========================================================

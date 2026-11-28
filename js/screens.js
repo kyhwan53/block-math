@@ -40,7 +40,7 @@ function renderHome(){
     <div class="note">하루에 한 판 하면 도장 쾅! 7칸을 채우면 특별 부품</div>`;
 
   const g = nextGoal(), can = S.blocks >= g.cost;
-  $('#villageCard').innerHTML = `<div class="card-title">🏘 ${esc(S.name)}의 마을 <small>건물 ${S.village.length}채</small></div>
+  $('#villageCard').innerHTML = `<div class="card-title">🏘 ${esc(villageName())} <small>건물 ${S.village.length}채</small></div>
     <div class="board mini">${boardHTML(true)}</div>
     <div class="goal-line">다음 목표: <b>${g.e} ${g.n}</b> <small>(블록 ${g.cost}개)</small></div>
     <div class="goal-bar"><div style="width:${Math.min(100, Math.round(S.blocks / g.cost * 100))}%"></div></div>
@@ -140,6 +140,7 @@ function boardHTML(mini){
 function openBuild(){ buildSel = null; moveFrom = null; show('build'); renderBuild('지을 건물을 아래에서 골라 봐! 건물을 누르면 옮길 수도 있어.'); }
 function renderBuild(msg){
   $('#buildBlocks').textContent = S.blocks;
+  $('#buildTitle').textContent = villageName();
   $('#board').innerHTML = boardHTML(false);
   $('#board').classList.toggle('placing', !!buildSel || moveFrom !== null);
   $('#shop').innerHTML = BUILDINGS.map(b => `<button class="shop-item${S.blocks < b.cost ? ' cant' : ''}${buildSel === b.id ? ' sel' : ''}" data-b="${b.id}">
@@ -182,6 +183,27 @@ $('#board').addEventListener('click', e => {
   renderBuild('먼저 아래에서 지을 건물을 골라 줘!');
 });
 $('#buildHome').onclick = () => { SFX.tap(); goHome(); };
+$('#renameBtn').onclick = () => { SFX.tap(); openRename(); };
+
+// 마을 이름 바꾸기 (아이도 직접 바꿀 수 있음)
+function openRename(){
+  openModal(`<h2>✏️ 마을 이름 짓기</h2>
+    <div class="field"><input type="text" id="vName" maxlength="12" placeholder="${esc(S.name)}의 마을" value="${esc(S.villageName)}"></div>
+    <div class="vname-ideas">${['햇살 마을','블록 왕국','무지개 마을','꿈나무 마을','별빛 도시'].map(n => `<button class="pill" data-idea="${n}">${n}</button>`).join('')}</div>
+    <p class="note">비워 두면 "${esc(S.name)}의 마을"이 돼요. (12글자까지)</p>
+    <div class="modal-actions">
+      <button class="btn" style="--c:var(--muted)" id="mClose">취소</button>
+      <button class="btn" style="--c:var(--green)" id="vSave">이 이름으로!</button></div>`);
+  $$('[data-idea]').forEach(b => b.onclick = () => { SFX.tap(); $('#vName').value = b.dataset.idea; });
+  const saveName = () => {
+    S.villageName = $('#vName').value.trim().slice(0, 12); save(); closeModal(); SFX.place();
+    if($('#build').classList.contains('active')) renderBuild(`우리 마을 이름은 "${villageName()}"! 멋지다!`); else renderHome();
+  };
+  $('#vSave').onclick = saveName;
+  $('#vName').addEventListener('keydown', e => { if(e.key === 'Enter') saveName(); });
+  $('#mClose').onclick = closeModal;
+  setTimeout(()=>$('#vName').focus(), 50);
+}
 
 /* =========================================================
    도감: 배지 / 스티커 / 곱셈구구 정복표 / 섬 메달
@@ -273,6 +295,7 @@ function openSettings(){
   const D = ensureDaily();
   openModal(`<h2>⚙ 보호자 설정</h2>
     <label class="field">아이 이름<input type="text" id="setName" maxlength="8" value="${esc(S.name)}"></label>
+    <label class="field">마을 이름 <small>(비워 두면 "아이 이름의 마을")</small><input type="text" id="setVName" maxlength="12" value="${esc(S.villageName)}"></label>
     <div class="field">섬 켜기 · 레벨 <small>(끈 섬은 지도에 안 나와요)</small></div>
     <div class="unit-table">${UNITS.map(u => `<div class="unit-row">
       <label class="uon"><input type="checkbox" data-on="${u.id}"${S.off.includes(u.id) ? '' : ' checked'}> ${u.icon} ${u.name}</label>
@@ -323,6 +346,7 @@ function openSettings(){
   $('#setSave').onclick = () => {
     const n = $('#setName').value.trim();
     if(n) S.name = n;
+    S.villageName = $('#setVName').value.trim().slice(0, 12);
     $$('[data-lv]').forEach(sel => {
       const st = S.units[sel.dataset.lv], lv = Number(sel.value);
       if(lv !== st.lv){ st.lv = lv; st.recent = []; }

@@ -715,3 +715,13 @@ button.tile:active{transform:scale(.92)}
   .choices.four.emo .choice{font-size:56px}
   .seq.emo .sq{font-size:38px}
 }
+
+/* ---------- 마을 이름 ---------- */
+.village-title{display:flex; align-items:center; gap:6px; min-width:0}
+.village-title #buildTitle{overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0}
+.name-edit{flex:none; width:44px; height:44px; border-radius:50%; background:#fff; box-shadow:0 4px 0 var(--line); font-size:22px}
+.name-edit:active{transform:translateY(3px); box-shadow:0 1px 0 var(--line)}
+.vname-ideas{display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin:4px 0 8px}
+.vname-ideas .pill{font-size:19px; padding:6px 14px}
+@media (max-width:600px){ .name-edit{width:38px; height:38px; font-size:18px} .vname-ideas .pill{font-size:16px} }
+@media (orientation:landscape) and (max-height:500px){ .name-edit{width:34px; height:34px; font-size:16px} }
