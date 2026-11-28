@@ -1,6 +1,6 @@
 /* 블록 수학 왕국 — 오프라인 캐시
    index.html 등을 고친 뒤에는 VERSION 숫자를 올려야 폰에 새 버전이 확실히 들어갑니다. */
-const VERSION = 'v1';
+const VERSION = '20261128-2216';
 const CACHE = 'block-math-' + VERSION;
 const CORE = [
   './',
