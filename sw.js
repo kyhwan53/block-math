@@ -1,6 +1,6 @@
 /* 블록 수학 왕국 — 오프라인 캐시
    deploy.ps1이 배포할 때마다 VERSION을 자동으로 바꿉니다. */
-const VERSION = '20261128-2216';
+const VERSION = '20261128-2259';
 const CACHE = 'block-math-' + VERSION;
 const CORE = [
   './', './index.html', './manifest.json', './css/style.css',
